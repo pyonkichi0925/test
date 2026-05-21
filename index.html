@@ -2293,12 +2293,12 @@
       </div>
       <div class="card">
         <h3 style="color: var(--accent-2); margin-top: 0; font-size: 18px;">③ GPU メモリ 物理 制約</h3>
-        <p style="font-size: 14px; margin-bottom: 8px;">推論 中、 過去 トークン の 「鍵 と 値」 (= 業界用語 で KV cache<sup class="cite"><a href="#cite-42">[42]</a></sup>) を GPU メモリ に 保持 する 必要 が ある。 トークン数 × モデル サイズ で 爆発 — <strong>1 リクエスト で 数百 GB 〜 TB スケール</strong> に なる (= 大型 モデル 仮定 で 1 トークン あたり 約 2〜3 MB × 100 万 トークン)。 H100 1 基 = 80 GB<sup class="cite"><a href="#cite-41">[41]</a></sup> な ので、 <strong>1 ノード で は 物理 的 に 載らない</strong>。 各社 GQA / MQA 圧縮 や Paged Attention で 削って も 数百 GB 規模、 増やす ほど マシン 数 と 電力 が 線形 以上 に 増える。</p>
+        <p style="font-size: 14px; margin-bottom: 8px;">推論 中、 過去 トークン の 「鍵 と 値」 (= 業界用語 で KV cache<sup class="cite"><a href="#cite-37">[37]</a></sup>) を GPU メモリ に 保持 する 必要 が ある。 トークン数 × モデル サイズ で 爆発 — <strong>1 リクエスト で 数百 GB 〜 TB スケール</strong> に なる (= 大型 モデル 仮定 で 1 トークン あたり 約 2〜3 MB × 100 万 トークン)。 H100 1 基 = 80 GB<sup class="cite"><a href="#cite-36">[36]</a></sup> な ので、 <strong>1 ノード で は 物理 的 に 載らない</strong>。 各社 GQA / MQA 圧縮 や Paged Attention で 削って も 数百 GB 規模、 増やす ほど マシン 数 と 電力 が 線形 以上 に 増える。</p>
         <p style="font-size: 12px; margin: 0; color: var(--muted); font-style: italic;">→ 同時 実行 ユーザー が 増やせ ず スループット が 落ちる → 価格 と レイテンシ に 直結 (= かつて は 200K 超 で 約 2× 割増 が あった が、 1 M 一般提供 で 撤廃、 現在 は 全域 標準価格<sup class="cite"><a href="#cite-1">[1]</a></sup>)。</p>
       </div>
       <div class="card">
         <h3 style="color: var(--accent-3); margin-top: 0; font-size: 18px;">④ 検証 / 採算 が 合わない</h3>
-        <p style="font-size: 14px; margin-bottom: 0;">1 M トークン 入力 した 時 の 出力 品質 を 網羅 検証 する のは <strong>非現実 的</strong>。 長文 評価 ベンチマーク (= NIAH<sup class="cite"><a href="#cite-43">[43]</a></sup> / RULER<sup class="cite"><a href="#cite-44">[44]</a></sup>) で 全 モデル の 性能 低下 が 報告 されて いる。 そもそも 「もっと 増やす」 より 「無駄 を 削る」 方 が 顧客 価値 が 高く、 各 ベンダー も <strong>1〜2 M で 揃って 止まって いる</strong><sup class="cite"><a href="#cite-45">[45]</a></sup>。</p>
+        <p style="font-size: 14px; margin-bottom: 0;">1 M トークン 入力 した 時 の 出力 品質 を 網羅 検証 する のは <strong>非現実 的</strong>。 長文 評価 ベンチマーク (= NIAH<sup class="cite"><a href="#cite-38">[38]</a></sup> / RULER<sup class="cite"><a href="#cite-39">[39]</a></sup>) で 全 モデル の 性能 低下 が 報告 されて いる。 そもそも 「もっと 増やす」 より 「無駄 を 削る」 方 が 顧客 価値 が 高く、 各 ベンダー も <strong>1〜2 M で 揃って 止まって いる</strong><sup class="cite"><a href="#cite-40">[40]</a></sup>。</p>
       </div>
     </div>
 
@@ -2308,7 +2308,7 @@
       <ul style="font-size: 15px; margin: 8px 0 0 0; padding-left: 22px;">
         <li>計算量 N² 爆発 + GPU メモリ 制約 で <strong>物理 的 に 跳ね 上がる</strong></li>
         <li>仮 に 増やせ ても <strong>アテンション 分散</strong> で 品質 は 下がる、 投資 対 効果 が 悪い</li>
-        <li>各 ベンダー が 1〜2 M で 揃って 止まって いる の は 偶然 で は ない<sup class="cite"><a href="#cite-45">[45]</a></sup></li>
+        <li>各 ベンダー が 1〜2 M で 揃って 止まって いる の は 偶然 で は ない<sup class="cite"><a href="#cite-40">[40]</a></sup></li>
         <li>→ 「<em class="hi" style="font-style:normal;">今 ある 1 M を いかに 効率 的 に 使う か</em>」 が 当面 の 本質。 これ が 次 ページ の 「コンテキスト 管理 の 工夫」 に 直結 する</li>
       </ul>
     </div>
@@ -2458,6 +2458,7 @@
         <text x="1020" y="304" text-anchor="middle" fill="#8a91ad" font-size="11">※ 単体 は ただの API</text>
       </g>
     </svg>
+    <p style="color: var(--muted); font-size: 13px; margin-top: 4px;">※ 図中 の モデル 名・版 (Opus 4.7 / Sonnet 4.6 / Haiku 4.5) の 出典 <sup class="cite"><a href="#cite-42">[42]</a></sup></p>
 
     <details class="more">
       <summary><span class="label-closed">続き</span><span class="label-open">閉じる</span></summary>
@@ -2478,7 +2479,7 @@
         <h3 style="color:#6ee7ff; margin-top:0;">「賢さ」 = モデル × ハーネス</h3>
         <ul style="margin-bottom:0;">
           <li>同じ LLM でも、 <strong>ハーネス が 薄い と ただの チャット</strong> (= ChatGPT / claude.ai 等 の Web チャット)、 厚い と <em class="hi">エージェント</em> に なる</li>
-          <li>同種 の エージェント 製品 にも ハーネス は ある — <strong style="color:var(--text);">CLI 系</strong>: OpenAI Codex CLI / Aider / Gemini CLI、 <strong style="color:var(--text);">IDE 系</strong>: Cursor / Windsurf / GitHub Copilot (= エディタ に エージェント を 内蔵)。 各社 ハーネス の <em class="hi">厚み と 設計</em> で 競争</li>
+          <li>同種 の エージェント 製品 にも ハーネス は ある — <strong style="color:var(--text);">CLI 系</strong>: OpenAI Codex CLI / Aider / Gemini CLI、 <strong style="color:var(--text);">IDE 系</strong>: Cursor / Windsurf / GitHub Copilot (= エディタ に エージェント を 内蔵)。 各社 ハーネス の <em class="hi">厚み と 設計</em> で 競争<sup class="cite"><a href="#cite-35">[35]</a></sup></li>
           <li>Claude Code は <strong>CLI 系</strong> (= IDE 拡張 も 提供 する 二刀流)。 強み は ハーネス の 厚み (= ファイル / Bash / メモリ / Skills / MCP / プラグイン / サブエージェント / フック …) と モデル の セット 設計</li>
         </ul>
       </div>
@@ -2617,6 +2618,7 @@
         <text x="990" y="484" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">それ 以外 は 全部 PC 側</text>
       </g>
     </svg>
+    <p style="color: var(--muted); font-size: 13px; margin-top: 4px;">※ 図中 の モデル 名・版 (Opus 4.7 / Sonnet 4.6 / Haiku 4.5) の 出典 <sup class="cite"><a href="#cite-42">[42]</a></sup></p>
 
     <details class="more">
       <summary><span class="label-closed">続き</span><span class="label-open">閉じる</span></summary>
@@ -2672,7 +2674,7 @@
       </div>
     </div>
 
-    <p style="text-align: center; color: var(--text); font-size: 18px; margin-top: 24px; font-weight: 600;">→ <em class="hi">同じ LLM</em> でも、 ハーネス の 厚み と 設計 で エージェント の 賢さ が 桁違い。<br><span style="font-size: 14px; color: var(--muted); font-weight: 500;">ChatGPT / claude.ai (Web チャット) は ハーネス が 薄い、 同種 の エージェント (= <em style="font-style:normal; color:var(--text);">CLI 系</em> Codex CLI / Aider 等、 <em style="font-style:normal; color:var(--text);">IDE 系</em> Cursor / GitHub Copilot 等<sup class="cite"><a href="#cite-40">[40]</a></sup>) と は ハーネス の <em style="font-style:normal; color:var(--text);">厚み と 設計</em> で 競争</span></p>
+    <p style="text-align: center; color: var(--text); font-size: 18px; margin-top: 24px; font-weight: 600;">→ <em class="hi">同じ LLM</em> でも、 ハーネス の 厚み と 設計 で エージェント の 賢さ が 桁違い。<br><span style="font-size: 14px; color: var(--muted); font-weight: 500;">ChatGPT / claude.ai (Web チャット) は ハーネス が 薄い、 同種 の エージェント (= <em style="font-style:normal; color:var(--text);">CLI 系</em> Codex CLI / Aider 等、 <em style="font-style:normal; color:var(--text);">IDE 系</em> Cursor / GitHub Copilot 等<sup class="cite"><a href="#cite-35">[35]</a></sup>) と は ハーネス の <em style="font-style:normal; color:var(--text);">厚み と 設計</em> で 競争</span></p>
 
     <details class="more">
       <summary><span class="label-closed">続き</span><span class="label-open">閉じる</span></summary>
@@ -2823,6 +2825,7 @@
         </g>
       </g>
     </svg>
+    <p style="color: var(--muted); font-size: 13px; margin-top: 4px;">※ 図中 の モデル 名・版 (Opus 4.7 / Sonnet 4.6 / Haiku 4.5) の 出典 <sup class="cite"><a href="#cite-42">[42]</a></sup></p>
     </details>
 
   </div>
@@ -2887,17 +2890,17 @@
       <tbody>
         <tr>
           <td><code class="inline" style="color:#fbbf24;">CLAUDE.md</code></td>
-          <td><strong>両方 とも 全文 読む</strong> (= つなげて 渡す)<sup class="cite"><a href="#cite-31">[31]</a></sup></td>
-          <td>グローバル → プロジェクト の 順 に 読み、 <strong style="color:var(--text);">後 に 読む プロジェクト 側 が 効きやすい</strong>。 ただし 強制 では なく 「お願い」 (= 矛盾 を 書くと どちら を 採る か 不定)<sup class="cite"><a href="#cite-31">[31]</a></sup></td>
+          <td><strong>両方 とも 全文 読む</strong> (= つなげて 渡す)<sup class="cite"><a href="#cite-26">[26]</a></sup></td>
+          <td>グローバル → プロジェクト の 順 に 読み、 <strong style="color:var(--text);">後 に 読む プロジェクト 側 が 効きやすい</strong>。 ただし 強制 では なく 「お願い」 (= 矛盾 を 書くと どちら を 採る か 不定)<sup class="cite"><a href="#cite-26">[26]</a></sup></td>
         </tr>
         <tr>
           <td><code class="inline" style="color:#fbbf24;">settings.json</code></td>
-          <td><strong>両方 読んで マージ</strong> (= 項目 ごと に 合成)<sup class="cite"><a href="#cite-32">[32]</a></sup></td>
-          <td><strong style="color:var(--text);">プロジェクト 側 が 確実に 上書き</strong> (= 機械的 に 決まる)。 例外: <strong style="color:var(--accent);">権限 (= permissions) だけ は 上書き せず 足し算</strong><sup class="cite"><a href="#cite-32">[32]</a></sup></td>
+          <td><strong>両方 読んで マージ</strong> (= 項目 ごと に 合成)<sup class="cite"><a href="#cite-27">[27]</a></sup></td>
+          <td><strong style="color:var(--text);">プロジェクト 側 が 確実に 上書き</strong> (= 機械的 に 決まる)。 例外: <strong style="color:var(--accent);">権限 (= permissions) だけ は 上書き せず 足し算</strong><sup class="cite"><a href="#cite-27">[27]</a></sup></td>
         </tr>
       </tbody>
     </table>
-    <p style="background: rgba(217, 119, 87, 0.06); border-left: 4px solid #d97757; padding: 12px 16px; border-radius: 4px; margin-top: 6px; font-size: 14px;"><strong style="color: #d97757;">フック の フォルダ は ない</strong> — フック は <code class="inline">agents/</code> や <code class="inline">skills/</code> の ような <strong>専用 フォルダ を 持た ず</strong>、 <code class="inline">settings.json</code> の 中 (= <code class="inline">"hooks"</code> の 項目) に 書く。 グローバル (<code class="inline">~/.claude/settings.json</code>) でも プロジェクト (<code class="inline">.claude/settings.json</code>) でも 置ける<sup class="cite"><a href="#cite-33">[33]</a></sup>。</p>
+    <p style="background: rgba(217, 119, 87, 0.06); border-left: 4px solid #d97757; padding: 12px 16px; border-radius: 4px; margin-top: 6px; font-size: 14px;"><strong style="color: #d97757;">フック の フォルダ は ない</strong> — フック は <code class="inline">agents/</code> や <code class="inline">skills/</code> の ような <strong>専用 フォルダ を 持た ず</strong>、 <code class="inline">settings.json</code> の 中 (= <code class="inline">"hooks"</code> の 項目) に 書く。 グローバル (<code class="inline">~/.claude/settings.json</code>) でも プロジェクト (<code class="inline">.claude/settings.json</code>) でも 置ける<sup class="cite"><a href="#cite-28">[28]</a></sup>。</p>
     </details>
   </div>
 </section>
@@ -3191,7 +3194,7 @@
   <div class="inner">
     <div class="section-tag">FEATURE 5/6 / 22</div>
     <h2>機能 ⑤ <em class="hi">MCP</em> = AI 用 の 「USB 規格」。</h2>
-    <p class="lead">Claude Code は 閉じた 箱 じゃ ない。 GitHub も Slack も 社内 DB も — <strong>あらゆる 外部 ツール に 共通 プラグ 1 本 で 繋がる 規格</strong> を 作った の は Anthropic<sup class="cite"><a href="#cite-29">[29]</a></sup>。</p>
+    <p class="lead">Claude Code は 閉じた 箱 じゃ ない。 GitHub も Slack も 社内 DB も — <strong>あらゆる 外部 ツール に 共通 プラグ 1 本 で 繋がる 規格</strong> を 作った の は Anthropic<sup class="cite"><a href="#cite-24">[24]</a></sup>。</p>
 
     <svg class="key-visual" viewBox="0 0 1100 360" aria-label="MCP の 構造">
       <!-- 中央: Claude Code -->
@@ -3241,17 +3244,17 @@
       <div class="card" style="border-left: 4px solid var(--good);">
         <h3 style="color: var(--good); margin-top: 0;">嬉しい こと</h3>
         <ul>
-          <li>有名 サービス は <strong>公式 MCP が 既に ある</strong> (= GitHub / Slack / Notion / Figma / DB 各種)</li>
+          <li>有名 サービス は <strong>公式 MCP が 既に ある</strong> (= GitHub / Slack / Notion / Figma / DB 各種)<sup class="cite"><a href="#cite-41">[41]</a></sup></li>
           <li>「Notion の あの ページ 取って 来て」 「Slack に 完了 通知 して」 と 自然 文 で 指示</li>
           <li>自社 で MCP サーバー を 作れば、 社内 ツール も 全部 AI に 統合 可能</li>
-          <li>MCP を 作った の は <strong>Anthropic (= Claude の 開発元)</strong><sup class="cite"><a href="#cite-29">[29]</a></sup>。 Claude Code は その <strong>純正 クライアント</strong>。 今 や OpenAI など 他社 AI も 追随 = <strong>事実上 の 業界 標準</strong><sup class="cite"><a href="#cite-30">[30]</a></sup></li>
+          <li>MCP を 作った の は <strong>Anthropic (= Claude の 開発元)</strong><sup class="cite"><a href="#cite-24">[24]</a></sup>。 Claude Code は その <strong>純正 クライアント</strong>。 今 や OpenAI など 他社 AI も 追随 = <strong>事実上 の 業界 標準</strong><sup class="cite"><a href="#cite-25">[25]</a></sup></li>
         </ul>
       </div>
       <div class="card" style="border-left: 4px solid var(--accent-2);">
         <h3 style="color: var(--accent-2); margin-top: 0;">補足</h3>
         <ul>
-          <li>MCP は 2024-11 発表 の <strong>新 標準</strong><sup class="cite"><a href="#cite-29">[29]</a></sup>、 業界 全体 で 急速 普及 中</li>
-          <li>追加 は <strong>ブラウザ 設定 (GUI)</strong> / <strong>コマンド 1 行</strong> (<code class="inline">claude mcp add</code>) / <strong>設定 ファイル</strong> (<code class="inline">.mcp.json</code>、 git で チーム 共有) の どれ でも OK<sup class="cite"><a href="#cite-34">[34]</a></sup></li>
+          <li>MCP は 2024-11 発表 の <strong>新 標準</strong><sup class="cite"><a href="#cite-24">[24]</a></sup>、 業界 全体 で 急速 普及 中</li>
+          <li>追加 は <strong>ブラウザ 設定 (GUI)</strong> / <strong>コマンド 1 行</strong> (<code class="inline">claude mcp add</code>) / <strong>設定 ファイル</strong> (<code class="inline">.mcp.json</code>、 git で チーム 共有) の どれ でも OK<sup class="cite"><a href="#cite-29">[29]</a></sup></li>
           <li>権限 単位 で 「読み 取り のみ」 等 制限 可能 (= セキュリティ 設計 も 標準 装備)</li>
         </ul>
       </div>
@@ -3265,15 +3268,15 @@
       <div class="grid-3" style="gap: 12px; margin-bottom: 16px;">
         <div style="padding: 12px 14px; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 3px solid #6ee7ff;">
           <strong style="color: #6ee7ff;">Playwright MCP</strong><br>
-          <span style="font-size: 12px; color: var(--muted);">Microsoft 製、 Chromium / Firefox / WebKit 対応。 一番 メジャー<sup class="cite"><a href="#cite-36">[36]</a></sup></span>
+          <span style="font-size: 12px; color: var(--muted);">Microsoft 製、 Chromium / Firefox / WebKit 対応。 一番 メジャー<sup class="cite"><a href="#cite-31">[31]</a></sup></span>
         </div>
         <div style="padding: 12px 14px; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 3px solid #6ee7ff;">
           <strong style="color: #6ee7ff;">Chrome DevTools MCP</strong><br>
-          <span style="font-size: 12px; color: var(--muted);">Google 製、 Chrome 専用。 デバッグ 用途 寄り<sup class="cite"><a href="#cite-37">[37]</a></sup></span>
+          <span style="font-size: 12px; color: var(--muted);">Google 製、 Chrome 専用。 デバッグ 用途 寄り<sup class="cite"><a href="#cite-32">[32]</a></sup></span>
         </div>
         <div style="padding: 12px 14px; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 3px solid #6ee7ff;">
           <strong style="color: #6ee7ff;">Puppeteer MCP</strong><br>
-          <span style="font-size: 12px; color: var(--muted);">Headless Chrome 制御 の 老舗、 軽量<sup class="cite"><a href="#cite-38">[38]</a></sup></span>
+          <span style="font-size: 12px; color: var(--muted);">Headless Chrome 制御 の 老舗、 軽量<sup class="cite"><a href="#cite-33">[33]</a></sup></span>
         </div>
       </div>
 
@@ -3287,7 +3290,7 @@
       </ol>
       <p style="margin: 14px 0 0 0; font-size: 13px; color: var(--muted);">→ <strong style="color: var(--text);">手動コピペ 一切なし、 完全 自動</strong>。 ブラウザ も PC 上 で 動く (= クラウド に 行く のは 推論 API 呼び出し だけ、 という 大枠 は 変わらず)。</p>
 
-      <p style="margin: 12px 0 0 0; font-size: 12px; color: var(--muted); font-style: italic;">※ 参考: Anthropic は 別途 「Claude for Chrome」 拡張機能 (= 2025 年 8 月 開始 の リサーチプレビュー、 当初 Max プラン → 年末 に 対象 拡大<sup class="cite"><a href="#cite-39">[39]</a></sup>) を 提供。 こちら は <code class="inline">claude.ai</code> (Web チャット) が ブラウザ を 操作 する 仕組み で、 ローカル CLI に は 自動 で データ を 渡せない。 完全自動 を 狙う なら 上記 MCP 経路 が 王道。</p>
+      <p style="margin: 12px 0 0 0; font-size: 12px; color: var(--muted); font-style: italic;">※ 参考: Anthropic は 別途 「Claude for Chrome」 拡張機能 (= 2025 年 8 月 開始 の リサーチプレビュー、 当初 Max プラン → 年末 に 対象 拡大<sup class="cite"><a href="#cite-34">[34]</a></sup>) を 提供。 こちら は <code class="inline">claude.ai</code> (Web チャット) が ブラウザ を 操作 する 仕組み で、 ローカル CLI に は 自動 で データ を 渡せない。 完全自動 を 狙う なら 上記 MCP 経路 が 王道。</p>
     </div>
     </details>
   </div>
@@ -3707,7 +3710,7 @@
         <text x="812" y="350" text-anchor="middle" font-size="13" fill="#fff">ルール を 育て て いく</text>
       </g>
     </svg>
-    <p style="text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px;">↑ 1〜5 は 5 分 で 動く<sup class="cite"><a href="#cite-35">[35]</a></sup>。 6 = 初期 投入 (= 必須)、 7 = 育成 (= 継続)。 ※ npm 派 のみ Node.js 18+ が 前提</p>
+    <p style="text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px;">↑ 1〜5 は 5 分 で 動く<sup class="cite"><a href="#cite-30">[30]</a></sup>。 6 = 初期 投入 (= 必須)、 7 = 育成 (= 継続)。 ※ npm 派 のみ Node.js 18+ が 前提</p>
 
     <details class="more">
       <summary><span class="label-closed">続き</span><span class="label-open">閉じる</span></summary>
@@ -3836,13 +3839,13 @@
       <summary><span class="label-closed">続き</span><span class="label-open">閉じる</span></summary>
 
     <!-- プラン 一覧 -->
-    <h3 style="margin-top: 16px;">プラン 一覧 (= 2026-05 時点)<sup class="cite"><a href="#cite-26">[26]</a></sup></h3>
+    <h3 style="margin-top: 16px;">プラン 一覧 (= 2026-05 時点)<sup class="cite"><a href="#cite-21">[21]</a></sup></h3>
     <table>
       <thead>
         <tr>
           <th>プラン</th>
           <th style="text-align:right;">月額</th>
-          <th>5 時間 枠 の 目安<sup class="cite"><a href="#cite-27">[27]</a></sup></th>
+          <th>5 時間 枠 の 目安<sup class="cite"><a href="#cite-22">[22]</a></sup></th>
           <th>こんな 人 に</th>
         </tr>
       </thead>
@@ -3851,7 +3854,7 @@
           <td><strong>Free</strong></td>
           <td style="text-align:right;">$0</td>
           <td style="color: var(--bad); font-weight:700;">✕ 使えない</td>
-          <td><strong style="color: var(--text);">Claude Code は 使用 不可</strong> — claude.ai チャット のみ。 入口 は Pro $20<sup class="cite"><a href="#cite-35">[35]</a></sup></td>
+          <td><strong style="color: var(--text);">Claude Code は 使用 不可</strong> — claude.ai チャット のみ。 入口 は Pro $20<sup class="cite"><a href="#cite-30">[30]</a></sup></td>
         </tr>
         <tr style="background: rgba(110, 231, 255, 0.10);">
           <td><strong style="color: var(--accent-2);">Pro</strong></td>
@@ -3879,14 +3882,14 @@
         </tr>
       </tbody>
     </table>
-    <p style="font-size: 12px; color: var(--muted); margin-top: 6px;">※ 上記 数字 は <strong>2026-05 の 2 倍 拡大 (= SpaceX 計算資源 契約) を 反映 済み</strong><sup class="cite"><a href="#cite-28">[28]</a></sup>。 ただし Anthropic 非公式 (= 第三者 集計、 幅 大)、 公式 は 「具体 数字 は 公開 しない」 方針<sup class="cite"><a href="#cite-27">[27]</a></sup>。 <strong style="color: var(--text);">本当 の 上限 は「トークン 消費量」</strong> で、 重い タスク (= 長い 文脈 / Opus / 並列) ほど 早く 減る — 数字 は あくまで 標準的 な タスク を 仮定 した 目安。</p>
+    <p style="font-size: 12px; color: var(--muted); margin-top: 6px;">※ 上記 数字 は <strong>2026-05 の 2 倍 拡大 (= SpaceX 計算資源 契約) を 反映 済み</strong><sup class="cite"><a href="#cite-23">[23]</a></sup>。 ただし Anthropic 非公式 (= 第三者 集計、 幅 大)、 公式 は 「具体 数字 は 公開 しない」 方針<sup class="cite"><a href="#cite-22">[22]</a></sup>。 <strong style="color: var(--text);">本当 の 上限 は「トークン 消費量」</strong> で、 重い タスク (= 長い 文脈 / Opus / 並列) ほど 早く 減る — 数字 は あくまで 標準的 な タスク を 仮定 した 目安。</p>
 
     <!-- 重要 な 注意 点 -->
     <h3 style="margin-top: 36px;">使う 上 で の <em class="hi" style="font-style:normal;">注意 点 3 つ</em></h3>
     <div class="grid-3" style="margin-top: 12px;">
       <div class="card">
         <h3 style="color: var(--warn); margin-top: 0; font-size: 17px;">① チャット と 同じ プール</h3>
-        <p style="font-size: 14px; margin-bottom: 0;">Claude.ai (= ブラウザ チャット) と Claude Code は <strong>同じ 使用 枠 を 共有</strong>。 チャット で 大量 に 質問 → Claude Code で 使える 枠 が 減る、 と いう こと が 起きる<sup class="cite"><a href="#cite-26">[26]</a></sup>。</p>
+        <p style="font-size: 14px; margin-bottom: 0;">Claude.ai (= ブラウザ チャット) と Claude Code は <strong>同じ 使用 枠 を 共有</strong>。 チャット で 大量 に 質問 → Claude Code で 使える 枠 が 減る、 と いう こと が 起きる<sup class="cite"><a href="#cite-21">[21]</a></sup>。</p>
       </div>
       <div class="card">
         <h3 style="color: var(--warn); margin-top: 0; font-size: 17px;">② サブエージェント = 並列 消費</h3>
@@ -4019,44 +4022,41 @@
       <li id="cite-5"><span class="src-title">Attention Is All You Need (Vaswani et al., 2017)</span><a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a><div class="src-meta">arXiv:1706.03762 / Transformer / アテンション メカニズム の 原論文</div></li>
       <li id="cite-6"><span class="src-title">Random Generator (7-bag) — TetrisWiki</span><a href="https://tetris.wiki/Random_Generator">https://tetris.wiki/Random_Generator</a><div class="src-meta">7 種テトリミノ を 1 巡ずつ 出す 公式ガイドライン 方式</div></li>
       <li id="cite-7"><span class="src-title">Super Rotation System (SRS) — TetrisWiki</span><a href="https://tetris.wiki/Super_Rotation_System">https://tetris.wiki/Super_Rotation_System</a><div class="src-meta">公式 テトリス ガイドライン の 回転 / ウォールキック 方式</div></li>
-      <li id="cite-8"><span class="src-title">OWASP Top 10:2021 — Web Application Security Risks</span><a href="https://owasp.org/Top10/2021/">https://owasp.org/Top10/2021/</a><div class="src-meta">Web アプリケーション の 主要 セキュリティ リスク 10 (= XSS / SQL Injection / SSRF 等)</div></li>
+      <li id="cite-8"><span class="src-title">OWASP Top 10:2021 — Web Application Security Risks</span><a href="https://owasp.org/Top10/2021/">https://owasp.org/Top10/2021/</a><div class="src-meta">Web アプリケーション の 主要 セキュリティ リスク 10 (= A03 インジェクション〔SQL / XSS 含む〕 / A10 SSRF 等)</div></li>
       <li id="cite-9"><span class="src-title">ITmedia ビジネスオンライン — 「人間がコードを書く時代は終わった」 Claude Code が 引き起こす 「知能の価格崩壊」</span><a href="https://www.itmedia.co.jp/business/articles/2604/27/news033.html">https://www.itmedia.co.jp/business/articles/2604/27/news033.html</a><div class="src-meta">2026-04-27 / Claude Code 普及 と 開発 現場 の 変化</div></li>
       <li id="cite-10"><span class="src-title">Fortune — Top engineers at Anthropic, OpenAI say AI now writes 100% of their code</span><a href="https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/">https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/</a><div class="src-meta">2026-01-29 / Anthropic、 OpenAI 主要エンジニア が AI で 100 % コード生成</div></li>
-      <li id="cite-11"><span class="src-title">InfoQ — Claude Opus 4.6 Introduces Adaptive Reasoning and Context Compaction for Long-Running Agents</span><a href="https://www.infoq.com/news/2026/03/opus-4-6-context-compaction/">https://www.infoq.com/news/2026/03/opus-4-6-context-compaction/</a><div class="src-meta">Opus 4.6 の MRCR v2 スコア 推移 (= 256K で 93% / 1M で 76%、 約 17 ポイント の 連続的 低下)</div></li>
+      <li id="cite-11"><span class="src-title">InfoQ — Claude Opus 4.6 Introduces Adaptive Reasoning and Context Compaction for Long-Running Agents</span><a href="https://www.infoq.com/news/2026/03/opus-4-6-context-compaction/">https://www.infoq.com/news/2026/03/opus-4-6-context-compaction/</a><div class="src-meta">Opus 4.6 の MRCR v2 (= 長文 読解) スコア = 256K で 93% → 1M で 76% (= 約 17 ポイント 低下)。 InfoQ は 1M=76% を 報道</div></li>
       <li id="cite-12"><span class="src-title">Liu et al. — "Lost in the Middle: How Language Models Use Long Contexts" (arXiv:2307.03172)</span><a href="https://arxiv.org/abs/2307.03172">https://arxiv.org/abs/2307.03172</a><div class="src-meta">LLM の U 字型 アテンション 偏り の 原典論文 / 中央配置 情報 は 30%+ 精度低下</div></li>
-      <li id="cite-13"><span class="src-title">Morph — Context Rot: Why LLMs Degrade as Context Grows (Complete Guide)</span><a href="https://www.morphllm.com/context-rot">https://www.morphllm.com/context-rot</a><div class="src-meta">「Context Rot」 解説 / 全 主要 LLM で 入力 長 → 品質 低下 / 実効的 信頼 範囲 = 公称値 の 50〜65%</div></li>
-      <li id="cite-14"><span class="src-title">IT Pro — Anthropic Labs chief Mike Krieger claims Claude is essentially writing itself (Cisco AI Summit 2026-02-03)</span><a href="https://www.itpro.com/software/development/anthropic-labs-chief-mike-krieger-claims-claude-is-essentially-writing-itself-and-it-validates-a-bold-prediction-by-ceo-dario-amodei">https://www.itpro.com/software/development/anthropic-labs-chief-mike-krieger-claims-claude-is-essentially-writing-itself</a><div class="src-meta">2026-02 / 「ほぼ 100% Claude が Claude を 書いている」 / Amodei 2025-03 予言 (= 6 ヶ月で 90%、 1 年で ほぼ全て) との 対比 / Redwood Research 異論 含む</div></li>
+      <li id="cite-13"><span class="src-title">Morph — Context Rot: Why LLMs Degrade as Context Grows (Complete Guide)</span><a href="https://www.morphllm.com/context-rot">https://www.morphllm.com/context-rot</a><div class="src-meta">「Context Rot」 解説 / Chroma が 主要 18 モデル を 検証、 入力 が 長く なる ほど 全 モデル で 品質 低下 (= Lost in the Middle で 中央 情報 は 30%+ 精度 低下)</div></li>
+      <li id="cite-14"><span class="src-title">IT Pro — Anthropic Labs chief Mike Krieger claims Claude is essentially writing itself (Cisco AI Summit 2026-02-03)</span><a href="https://www.itpro.com/software/development/anthropic-labs-chief-mike-krieger-claims-claude-is-essentially-writing-itself-and-it-validates-a-bold-prediction-by-ceo-dario-amodei">https://www.itpro.com/software/development/anthropic-labs-chief-mike-krieger-claims-claude-is-essentially-writing-itself</a><div class="src-meta">2026-02 (Cisco AI Summit) / Krieger 「ほぼ 100% Claude が Claude を 書いている」 / Amodei 2025-03 予言 (= 3〜6 ヶ月で 90%、 1 年で ほぼ全て) との 対比</div></li>
       <li id="cite-15"><span class="src-title">Finout — Claude Opus 4.7 Pricing 2026: The Real Cost Story Behind the "Unchanged" Price Tag</span><a href="https://www.finout.io/blog/claude-opus-4.7-pricing-the-real-cost-story-behind-the-unchanged-price-tag">https://www.finout.io/blog/claude-opus-4.7-pricing-the-real-cost-story-behind-the-unchanged-price-tag</a><div class="src-meta">Opus 4.7 は 表面価格 4.6 と 同じ ($5/$25) だが、 新トークナイザー で 同テキスト 最大 +35% トークン = 実効 コスト 0〜35% 増 の 可能性</div></li>
-      <li id="cite-16"><span class="src-title">Anthropic 公式 — Claude Code Documentation</span><a href="https://docs.anthropic.com/en/docs/claude-code">https://docs.anthropic.com/en/docs/claude-code</a><div class="src-meta">公式 一次資料 / インストール / 設定 / CLAUDE.md ベストプラクティス / Skills / Hooks / Slash commands / Plugins / Agent SDK 全部</div></li>
+      <li id="cite-16"><span class="src-title">Anthropic 公式 — Claude Code Documentation</span><a href="https://code.claude.com/docs">https://code.claude.com/docs</a><div class="src-meta">公式 一次資料 / インストール / 設定 / CLAUDE.md ベストプラクティス / Skills / Hooks / Slash commands / Plugins / Agent SDK 全部</div></li>
       <li id="cite-17"><span class="src-title">GitHub — anthropics/claude-code (公式 リポジトリ)</span><a href="https://github.com/anthropics/claude-code">https://github.com/anthropics/claude-code</a><div class="src-meta">サンプル CLAUDE.md / Issue tracker / changelog</div></li>
       <li id="cite-18"><span class="src-title">GitHub — hesreallyhim/awesome-claude-code (コミュニティ 集)</span><a href="https://github.com/hesreallyhim/awesome-claude-code">https://github.com/hesreallyhim/awesome-claude-code</a><div class="src-meta">有志 が 集めた CLAUDE.md テンプレ / Skills / フック / プラグイン リスト</div></li>
-      <li id="cite-19"><span class="src-title">Orbilon Tech — Claude Sonnet vs Opus 2026: Best Cost Comparison Guide</span><a href="https://orbilontech.com/claude-sonnet-vs-opus-cost-comparison-2026/">https://orbilontech.com/claude-sonnet-vs-opus-cost-comparison-2026/</a><div class="src-meta">「Opus は 1 API call あたり 実質 約 5 倍 高い」 / 思考トークン (= extended thinking) が 出力単価 で 課金 され 増幅 する 構造 / Claude 3 世代 = Opus $15/$75 vs Sonnet $3/$15 で 単価比 ちょうど 5 倍 だった 歴史的経緯</div></li>
+      <li id="cite-19"><span class="src-title">Orbilon Tech — Claude Sonnet vs Opus 2026: Best Cost Comparison Guide</span><a href="https://orbilontech.com/claude-sonnet-vs-opus-cost-comparison-2026/">https://orbilontech.com/claude-sonnet-vs-opus-cost-comparison-2026/</a><div class="src-meta">「Opus は 1 API call あたり 実質 約 5 倍 高い」 / 思考トークン (= extended thinking) が 出力単価 で 課金 され 消費 を 増幅 (= 出力 単価 の 5〜10 倍) する 構造。 ※ 同 ページ の 単価表 は 旧値 ($15/$75) の まま で、 現行 Opus 4.6/4.7 = $5/$25 (= 出典 20) と 相違</div></li>
       <li id="cite-20"><span class="src-title">Anthropic 公式 — Pricing (Claude API Docs)</span><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a><div class="src-meta">公式 単価 / Opus 4.7 = $5 入力 / $25 出力 (per 1M tokens) / Sonnet 4.6 = $3 入力 / $15 出力 / Prompt caching 90% off / Batch processing 50% off</div></li>
-      <li id="cite-21"><span class="src-title">Anthropic — Wikipedia (English)</span><a href="https://en.wikipedia.org/wiki/Anthropic">https://en.wikipedia.org/wiki/Anthropic</a><div class="src-meta">2021 年 1 月 設立 (Public Benefit Corporation) / 創業者 = Dario Amodei (CEO) と Daniela Amodei (President) ら 元 OpenAI メンバー</div></li>
-      <li id="cite-22"><span class="src-title">Claude (language model) — Wikipedia / Claude Code release timeline</span><a href="https://en.wikipedia.org/wiki/Claude_(language_model)">https://en.wikipedia.org/wiki/Claude_(language_model)</a><div class="src-meta">Claude Code = 2025-02-24 research preview / 2025-05 一般提供 (= Claude 4 と 同時)</div></li>
-      <li id="cite-23"><span class="src-title">Pragmatic Engineer (Gergely Orosz) — How Claude Code is built (Boris Cherny インタビュー)</span><a href="https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built">https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built</a><div class="src-meta">Boris Cherny = 2024-09 Anthropic 入社、 Claude 3.6 で プロトタイプ / 2024-11 = ドッグフード対応版 (= Claude Code を Claude Code で 書き 始め) / 公開 5 日目 で 社内 エンジニア の 50 % が 利用</div></li>
-      <li id="cite-24"><span class="src-title">Anthropic — Claude Mythos Preview (red.anthropic.com) / InfoQ / TechCrunch</span><a href="https://red.anthropic.com/2026/mythos-preview/">https://red.anthropic.com/2026/mythos-preview/</a><div class="src-meta">2026-04-07 発表 / Opus 4.6 を 大幅 超え の Opus 上位 ティア / SWE-bench Verified 93.9 % / ゼロデイ 脆弱性 自律発見 (= 27 年前 OpenBSD TCP SACK RCE、 17 年前 FreeBSD NFS RCE = CVE-2026-4747 等) / 非公開、 Project Glasswing パートナー (= 12 創設組織 + 約 40 重要インフラ事業者) のみ / 価格 $25 入力 / $125 出力 (= Opus 4.7 の 5 倍)</div></li>
-      <li id="cite-25"><span class="src-title">Anthropic Claude 4.5 系 リリース — Sonnet 4.5 / Haiku 4.5 / Opus 4.5</span><a href="https://platform.claude.com/docs/en/release-notes/overview">https://platform.claude.com/docs/en/release-notes/overview</a><div class="src-meta">Sonnet 4.5 = 2025-09-29 / Haiku 4.5 = 2025-10-15 GA / Opus 4.5 = 2025-11-24 (= SWE-bench Verified 80.9 % で 史上 初 80 % 突破)</div></li>
-      <li id="cite-26"><span class="src-title">Anthropic 公式 — Pricing (= プラン 一覧)</span><a href="https://claude.com/pricing">https://claude.com/pricing</a><div class="src-meta">Free / Pro $20/月 / Max 5× $100 / Max 20× $200 / Team / Enterprise / API 従量。 Claude.ai と Claude Code は 同一 使用 プール を 共有</div></li>
-      <li id="cite-27"><span class="src-title">Claude Help — Use Claude Code with your Pro or Max plan</span><a href="https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan">https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan</a><div class="src-meta">5 時間 枠 制 / 具体 数字 は 公式 非公開 (第三者 集計 = 2 倍 拡大 前 で Pro 約 10〜40 プロンプト、 Max 5× 約 50〜200、 Max 20× 約 200〜800 → 本資料 は 2 倍後 を 表示)。 サブエージェント は 同一 プール から 消費</div></li>
-      <li id="cite-28"><span class="src-title">9to5Google — Claude Code is getting higher usage limits, doubled for most users (2026-05-06)</span><a href="https://9to5google.com/2026/05/06/claude-code-is-getting-higher-usage-limits-doubled-for-most-users/">https://9to5google.com/2026/05/06/claude-code-is-getting-higher-usage-limits-doubled-for-most-users/</a><div class="src-meta">2026-05 / Pro ・ Max ・ Team ・ Enterprise 全プラン の 5 時間 枠 上限 が 2 倍 に 拡大</div></li>
-      <li id="cite-29"><span class="src-title">Anthropic 公式 — Introducing the Model Context Protocol</span><a href="https://www.anthropic.com/news/model-context-protocol">https://www.anthropic.com/news/model-context-protocol</a><div class="src-meta">2024-11-25 / Anthropic が MCP を オープンソース 公開 = AI と データ / ツール を 繋ぐ 共通 規格。 個別連携 (N×M) 問題 を 1 つ の プロトコル で 解消</div></li>
-      <li id="cite-30"><span class="src-title">Model Context Protocol — Wikipedia / The New Stack "Why the Model Context Protocol Won"</span><a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">https://en.wikipedia.org/wiki/Model_Context_Protocol</a><div class="src-meta">OpenAI が 2025-03 に MCP 採用 (Agents SDK / Responses API / ChatGPT、 Sam Altman 発言) / Google DeepMind も 追随 = 事実上 の 業界 標準 に。 The New Stack: https://thenewstack.io/why-the-model-context-protocol-won/</div></li>
-      <li id="cite-31"><span class="src-title">Claude Code 公式 ドキュメント — Memory (CLAUDE.md / auto memory)</span><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a><div class="src-meta">「All discovered files are concatenated into context rather than overriding each other」= グローバル と プロジェクト の CLAUDE.md は 両方 とも 全文 読込・連結。 読み順 は ルート → 作業 ディレクトリ で プロジェクト 側 が 後。 矛盾時 は 「Claude may pick one arbitrarily」 (= 文脈 扱い、 強制 では ない)</div></li>
-      <li id="cite-32"><span class="src-title">Claude Code 公式 ドキュメント — Settings (precedence / merging)</span><a href="https://code.claude.com/docs/en/settings">https://code.claude.com/docs/en/settings</a><div class="src-meta">全 settings ファイル を 読み込み マージ。 優先順 = Managed > コマンドライン > Local (.claude/settings.local.json) > Project (.claude/settings.json) > User (~/.claude/settings.json)。 同一 項目 は 上位 が 勝つ が、 permissions だけ は 「merge across scopes rather than override」 (= 合算)</div></li>
-      <li id="cite-33"><span class="src-title">Claude Code 公式 ドキュメント — Hooks</span><a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a><div class="src-meta">「Hooks are defined in JSON settings files」= フック は 専用 フォルダ では なく settings.json 内 の "hooks" キー に 定義。 ~/.claude/settings.json (全 PJ) と .claude/settings.json (PJ 別) と .claude/settings.local.json の 各 レベル で 設定 可能</div></li>
-      <li id="cite-34"><span class="src-title">Claude Code 公式 ドキュメント — Connect Claude Code to tools via MCP</span><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a><div class="src-meta">MCP サーバー の 追加 = ① Claude.ai コネクタ (ブラウザ GUI で 追加 → ログイン した Claude Code に 自動 反映) ② claude mcp add コマンド ③ 設定 ファイル (.mcp.json = project scope、 git 共有 / ~/.claude.json = local・user scope)</div></li>
-      <li id="cite-35"><span class="src-title">Claude Code 公式 ドキュメント — Advanced setup (インストール / システム要件 / 認証)</span><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a><div class="src-meta">推奨 は ネイティブ インストール (Windows PowerShell: irm https://claude.ai/install.ps1 | iex / macOS・Linux・WSL: curl -fsSL https://claude.ai/install.sh | bash) = Node.js 不要・自動更新つき。 npm 方式 (npm install -g @anthropic-ai/claude-code) のみ Node.js 18 以上 が必要 (入る本体は同じ native binary で、claude 自体は Node を呼ばない)。 インストール後 claude 起動 → ブラウザ ログイン、 Pro / Max / Team / Enterprise / Console アカウント 必須 (無料 Claude.ai 不可)</div></li>
-      <li id="cite-36"><span class="src-title">Playwright MCP — GitHub (microsoft/playwright-mcp)</span><a href="https://github.com/microsoft/playwright-mcp">https://github.com/microsoft/playwright-mcp</a><div class="src-meta">Microsoft 製 の ブラウザ 自動操作 MCP サーバー。 Playwright で 実 ブラウザ を 制御、 --browser で chrome / firefox / webkit / msedge を 選択 可能</div></li>
-      <li id="cite-37"><span class="src-title">Chrome DevTools MCP — GitHub (ChromeDevTools/chrome-devtools-mcp)</span><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">https://github.com/ChromeDevTools/chrome-devtools-mcp</a><div class="src-meta">Google の Chrome DevTools チーム 製 MCP サーバー。 実 Chrome を 制御 し、 デバッグ / パフォーマンス 分析 / ネットワーク 調査 を AI に 提供</div></li>
-      <li id="cite-38"><span class="src-title">Puppeteer MCP — GitHub (modelcontextprotocol servers / Puppeteer)</span><a href="https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer">https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer</a><div class="src-meta">Puppeteer (= Headless Chrome を DevTools Protocol で 制御 する 老舗 JS ライブラリ、 github.com/puppeteer/puppeteer) ベース の MCP サーバー。 公式 servers 集 に 存在 (2025-05-29 に アーカイブ = 読み取り専用 へ 移行)</div></li>
-      <li id="cite-39"><span class="src-title">Anthropic 公式 — Claude for Chrome</span><a href="https://claude.com/blog/claude-for-chrome">https://claude.com/blog/claude-for-chrome</a><div class="src-meta">Anthropic の Chrome 拡張。 Claude が 画面 を 見て クリック / フォーム 入力 など 操作 を 代行。 2025-08-25 発表 (当初 Max プラン 1,000 人 の controlled research preview)、 2025-12-18 に Pro / Team / Enterprise へ 拡大</div></li>
-      <li id="cite-40"><span class="src-title">競合 AI コーディング ツール 各社 公式</span><a href="https://github.com/openai/codex">https://github.com/openai/codex</a><div class="src-meta">CLI 系: OpenAI Codex CLI (github.com/openai/codex) / Aider (https://aider.chat)。 IDE 系: Cursor (https://cursor.com) / GitHub Copilot (https://github.com/features/copilot)。 いずれも LLM + ハーネス で 動く コーディング エージェント / 支援</div></li>
-      <li id="cite-41"><span class="src-title">NVIDIA 公式 — H100 Tensor Core GPU</span><a href="https://www.nvidia.com/en-us/data-center/h100/">https://www.nvidia.com/en-us/data-center/h100/</a><div class="src-meta">H100 の SXM 版 / 初代 PCIe 版 は GPU メモリ 80 GB (HBM2e/HBM3)。 ※ 後発 の H100 NVL は 94 GB な ので 「代表的 な H100 = 80 GB」</div></li>
-      <li id="cite-42"><span class="src-title">KV cache と その 削減・メモリ管理 手法 (PagedAttention / GQA / MQA) — arXiv 原典</span><a href="https://arxiv.org/abs/2309.06180">https://arxiv.org/abs/2309.06180</a><div class="src-meta">PagedAttention/vLLM (arXiv:2309.06180、SOSP 2023): KV cache は リクエスト ごと に 巨大 で 動的 に 増減 → ページ 単位 管理 で 効率化。 GQA (arXiv:2305.13245) / MQA (arXiv:1911.02150) は 鍵・値 を 共有 し KV cache を 削減 する 手法</div></li>
-      <li id="cite-43"><span class="src-title">NIAH (Needle in a Haystack) — GitHub (gkamradt/LLMTest_NeedleInAHaystack)</span><a href="https://github.com/gkamradt/LLMTest_NeedleInAHaystack">https://github.com/gkamradt/LLMTest_NeedleInAHaystack</a><div class="src-meta">提唱者 Greg Kamradt 本人 の リポジトリ。 長文 (干し草) に 無関係 な 一文 (針) を 埋め、 深さ・長さ を 変えて AI が 正確 に 取り出せる か 測る 評価法</div></li>
-      <li id="cite-44"><span class="src-title">RULER: What's the Real Context Size of Your Long-Context Language Models? — arXiv:2404.06654 (NVIDIA)</span><a href="https://arxiv.org/abs/2404.06654">https://arxiv.org/abs/2404.06654</a><div class="src-meta">NIAH を 発展 させた 長文 評価 ベンチ。 「32K と 謳う モデル でも 実際 に 合格点 を 保てる の は 半数」 と 報告。 公式 コード: github.com/NVIDIA/RULER</div></li>
-      <li id="cite-45"><span class="src-title">各社 コンテキスト 上限 (Google Gemini = 最大 2M / Anthropic Claude = 1M)</span><a href="https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/">https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/</a><div class="src-meta">Google 公式: Gemini 1.5 Pro が 最大 200 万 トークン (現時点 最大級)。 Anthropic 公式 (platform.claude.com/docs/en/about-claude/pricing): Claude は 100 万 トークン。 各社 おおむね 1M〜2M で 頭打ち</div></li>
+      <li id="cite-21"><span class="src-title">Anthropic 公式 — Pricing (= プラン 一覧)</span><a href="https://claude.com/pricing">https://claude.com/pricing</a><div class="src-meta">Free / Pro $20/月 / Max 5× $100 / Max 20× $200 / Team / Enterprise / API 従量。 Claude.ai と Claude Code は 同一 使用 プール を 共有</div></li>
+      <li id="cite-22"><span class="src-title">Claude Help — Use Claude Code with your Pro or Max plan</span><a href="https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan">https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan</a><div class="src-meta">公式 サポート = Pro/Max の 使用量 は 「Claude と Claude Code で 同一 プール を 共有」 と 明記。 ただし 具体 数字 は 非公開 (第三者 集計 = 2 倍 拡大 前 で Pro 約 10〜40 プロンプト、 Max 5× 約 50〜200、 Max 20× 約 200〜800 → 本資料 は 2 倍後 を 表示)。 ※ 「5 時間 枠」 の 呼称・上限 2 倍 は 出典 23</div></li>
+      <li id="cite-23"><span class="src-title">Anthropic 公式 — Higher usage limits for Claude and a compute deal with SpaceX</span><a href="https://www.anthropic.com/news/higher-limits-spacex">https://www.anthropic.com/news/higher-limits-spacex</a><div class="src-meta">2026-05-06 (Code with Claude 開発者会議) / Pro・Max・Team・Enterprise の Claude Code 5 時間 枠 上限 を 2 倍、 Pro・Max の ピーク時 制限 も 撤廃。 増枠 の 原資 は SpaceX と の 計算資源 契約 (= Colossus 1 データセンター 全 能力、 300 MW 超 / NVIDIA GPU 22 万 基 超)。 報道: 9to5Google (9to5google.com/2026/05/06/claude-code-is-getting-higher-usage-limits-doubled-for-most-users/)</div></li>
+      <li id="cite-24"><span class="src-title">Anthropic 公式 — Introducing the Model Context Protocol</span><a href="https://www.anthropic.com/news/model-context-protocol">https://www.anthropic.com/news/model-context-protocol</a><div class="src-meta">2024-11-25 / Anthropic が MCP を オープンソース 公開 = AI と データ / ツール を 繋ぐ 共通 規格。 個別連携 (N×M) 問題 を 1 つ の プロトコル で 解消</div></li>
+      <li id="cite-25"><span class="src-title">Model Context Protocol — Wikipedia / The New Stack "Why the Model Context Protocol Won"</span><a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">https://en.wikipedia.org/wiki/Model_Context_Protocol</a><div class="src-meta">OpenAI が 2025-03 に MCP 採用 (Agents SDK / Responses API / ChatGPT、 Sam Altman 発言) / Google DeepMind も 追随 = 事実上 の 業界 標準 に。 The New Stack: https://thenewstack.io/why-the-model-context-protocol-won/</div></li>
+      <li id="cite-26"><span class="src-title">Claude Code 公式 ドキュメント — Memory (CLAUDE.md / auto memory)</span><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a><div class="src-meta">「All discovered files are concatenated into context rather than overriding each other」= グローバル と プロジェクト の CLAUDE.md は 両方 とも 全文 読込・連結。 読み順 は ルート → 作業 ディレクトリ で プロジェクト 側 が 後。 矛盾時 は 「Claude may pick one arbitrarily」 (= 文脈 扱い、 強制 では ない)</div></li>
+      <li id="cite-27"><span class="src-title">Claude Code 公式 ドキュメント — Settings (precedence / merging)</span><a href="https://code.claude.com/docs/en/settings">https://code.claude.com/docs/en/settings</a><div class="src-meta">全 settings ファイル を 読み込み マージ。 優先順 = Managed > コマンドライン > Local (.claude/settings.local.json) > Project (.claude/settings.json) > User (~/.claude/settings.json)。 同一 項目 は 上位 が 勝つ が、 permissions だけ は 「merge across scopes rather than override」 (= 合算)</div></li>
+      <li id="cite-28"><span class="src-title">Claude Code 公式 ドキュメント — Hooks</span><a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a><div class="src-meta">「Hooks are defined in JSON settings files」= フック は 専用 フォルダ では なく settings.json 内 の "hooks" キー に 定義。 ~/.claude/settings.json (全 PJ) と .claude/settings.json (PJ 別) と .claude/settings.local.json の 各 レベル で 設定 可能</div></li>
+      <li id="cite-29"><span class="src-title">Claude Code 公式 ドキュメント — Connect Claude Code to tools via MCP</span><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a><div class="src-meta">MCP サーバー の 追加 = ① Claude.ai コネクタ (ブラウザ GUI で 追加 → ログイン した Claude Code に 自動 反映) ② claude mcp add コマンド ③ 設定 ファイル (.mcp.json = project scope、 git 共有 / ~/.claude.json = local・user scope)</div></li>
+      <li id="cite-30"><span class="src-title">Claude Code 公式 ドキュメント — Advanced setup (インストール / システム要件 / 認証)</span><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a><div class="src-meta">推奨 は ネイティブ インストール (Windows PowerShell: irm https://claude.ai/install.ps1 | iex / macOS・Linux・WSL: curl -fsSL https://claude.ai/install.sh | bash) = Node.js 不要・自動更新つき。 npm 方式 (npm install -g @anthropic-ai/claude-code) のみ Node.js 18 以上 が必要 (入る本体は同じ native binary で、claude 自体は Node を呼ばない)。 インストール後 claude 起動 → ブラウザ ログイン、 Pro / Max / Team / Enterprise / Console アカウント 必須 (無料 Claude.ai 不可)</div></li>
+      <li id="cite-31"><span class="src-title">Playwright MCP — GitHub (microsoft/playwright-mcp)</span><a href="https://github.com/microsoft/playwright-mcp">https://github.com/microsoft/playwright-mcp</a><div class="src-meta">Microsoft 製 の ブラウザ 自動操作 MCP サーバー。 Playwright で 実 ブラウザ を 制御、 --browser で chrome / firefox / webkit / msedge を 選択 可能</div></li>
+      <li id="cite-32"><span class="src-title">Chrome DevTools MCP — GitHub (ChromeDevTools/chrome-devtools-mcp)</span><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">https://github.com/ChromeDevTools/chrome-devtools-mcp</a><div class="src-meta">Google の Chrome DevTools チーム 製 MCP サーバー。 実 Chrome を 制御 し、 デバッグ / パフォーマンス 分析 / ネットワーク 調査 を AI に 提供</div></li>
+      <li id="cite-33"><span class="src-title">Puppeteer MCP — GitHub (modelcontextprotocol servers / Puppeteer)</span><a href="https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer">https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer</a><div class="src-meta">Puppeteer (= Headless Chrome を DevTools Protocol で 制御 する 老舗 JS ライブラリ、 github.com/puppeteer/puppeteer) ベース の MCP サーバー。 公式 servers 集 に 存在 (2025-05-29 に アーカイブ = 読み取り専用 へ 移行)</div></li>
+      <li id="cite-34"><span class="src-title">Anthropic 公式 — Claude for Chrome</span><a href="https://claude.com/blog/claude-for-chrome">https://claude.com/blog/claude-for-chrome</a><div class="src-meta">Anthropic の Chrome 拡張。 Claude が 画面 を 見て クリック / フォーム 入力 など 操作 を 代行。 2025-08-25 発表 (当初 Max プラン 1,000 人 の controlled research preview)、 2025-12-18 に Pro / Team / Enterprise へ 拡大</div></li>
+      <li id="cite-35"><span class="src-title">競合 AI コーディング ツール 各社 公式</span><a href="https://github.com/openai/codex">https://github.com/openai/codex</a><div class="src-meta">CLI 系: OpenAI Codex CLI (github.com/openai/codex) / Aider (aider.chat) / Gemini CLI (Google)。 IDE 系: Cursor (cursor.com) / Windsurf / GitHub Copilot (github.com/features/copilot)。 いずれも LLM + ハーネス で 動く コーディング エージェント / 支援</div></li>
+      <li id="cite-36"><span class="src-title">NVIDIA 公式 — H100 Tensor Core GPU</span><a href="https://www.nvidia.com/en-us/data-center/h100/">https://www.nvidia.com/en-us/data-center/h100/</a><div class="src-meta">H100 の SXM 版 / 初代 PCIe 版 は GPU メモリ 80 GB (HBM2e/HBM3)。 ※ 後発 の H100 NVL は 94 GB な ので 「代表的 な H100 = 80 GB」</div></li>
+      <li id="cite-37"><span class="src-title">KV cache と その 削減・メモリ管理 手法 (PagedAttention / GQA / MQA) — arXiv 原典</span><a href="https://arxiv.org/abs/2309.06180">https://arxiv.org/abs/2309.06180</a><div class="src-meta">PagedAttention/vLLM (arXiv:2309.06180、SOSP 2023): KV cache は リクエスト ごと に 巨大 で 動的 に 増減 → ページ 単位 管理 で 効率化。 GQA (arXiv:2305.13245) / MQA (arXiv:1911.02150) は 鍵・値 を 共有 し KV cache を 削減 する 手法</div></li>
+      <li id="cite-38"><span class="src-title">NIAH (Needle in a Haystack) — GitHub (gkamradt/LLMTest_NeedleInAHaystack)</span><a href="https://github.com/gkamradt/LLMTest_NeedleInAHaystack">https://github.com/gkamradt/LLMTest_NeedleInAHaystack</a><div class="src-meta">提唱者 Greg Kamradt 本人 の リポジトリ。 長文 (干し草) に 無関係 な 一文 (針) を 埋め、 深さ・長さ を 変えて AI が 正確 に 取り出せる か 測る 評価法</div></li>
+      <li id="cite-39"><span class="src-title">RULER: What's the Real Context Size of Your Long-Context Language Models? — arXiv:2404.06654 (NVIDIA)</span><a href="https://arxiv.org/abs/2404.06654">https://arxiv.org/abs/2404.06654</a><div class="src-meta">NIAH を 発展 させた 長文 評価 ベンチ。 「32K と 謳う モデル でも 実際 に 合格点 を 保てる の は 半数」 と 報告。 公式 コード: github.com/NVIDIA/RULER</div></li>
+      <li id="cite-40"><span class="src-title">各社 コンテキスト 上限 (Google Gemini = 最大 2M / Anthropic Claude = 1M)</span><a href="https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/">https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/</a><div class="src-meta">Google 公式: Gemini 1.5 Pro が 最大 200 万 トークン (現時点 最大級)。 Claude の 100 万 トークン は 出典 1 (Anthropic 公式)。 各社 おおむね 1M〜2M で 頭打ち</div></li>
+      <li id="cite-41"><span class="src-title">Model Context Protocol — Servers (公式 リファレンス / 連携 一覧)</span><a href="https://github.com/modelcontextprotocol/servers">https://github.com/modelcontextprotocol/servers</a><div class="src-meta">MCP 公式 の サーバー 集 / ディレクトリ。 GitHub・Slack・Notion・各種 DB・デザイン ツール 等、 有名 サービス の 連携 サーバー が 公式 / 公認 で 公開 (例: GitHub 公式 = github.com/github/github-mcp-server)</div></li>
+      <li id="cite-42"><span class="src-title">Anthropic 公式 — Models overview (現行 モデル 一覧)</span><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a><div class="src-meta">現行 ラインナップ = Opus 4.7 (= 最高性能) / Sonnet 4.6 (= 標準・1M 既定) / Haiku 4.5 (= 高速・低コスト) の 3 ティア。 全て テキスト + 画像 入力 / ビジョン 対応</div></li>
     </ol>
     <p style="margin-top:32px; color:var(--muted); font-size:13px;">※ 「3 ヶ月で 8 万行」 「体感 1 万倍」 等の 数字は <strong>発表者 自身の 体験 / 試算</strong> です。</p>
   </div>
@@ -4079,14 +4079,18 @@
   // --- IntersectionObserver: in-view animation + active nav ---
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        const idx = [...sections].indexOf(entry.target);
-        navLinks.forEach(a => a.classList.remove('active'));
-        if (navLinks[idx]) navLinks[idx].classList.add('active');
-      }
+      if (!entry.isIntersecting) return;
+      // 通常セクションは 25% 見えたら表示。 ただし 画面 (ビューポート) より
+      // 高い セクション (= 出典一覧 等) は 交差比が 25% に 届かず 永遠に
+      // 表示されない ため、 画面に 入った 時点で 表示する (= 真っ白 防止)。
+      const tallerThanViewport = entry.target.offsetHeight > window.innerHeight;
+      if (entry.intersectionRatio < 0.25 && !tallerThanViewport) return;
+      entry.target.classList.add('in-view');
+      const idx = [...sections].indexOf(entry.target);
+      navLinks.forEach(a => a.classList.remove('active'));
+      if (navLinks[idx]) navLinks[idx].classList.add('active');
     });
-  }, { threshold: 0.25 });
+  }, { threshold: [0, 0.25] });
   sections.forEach(s => observer.observe(s));
 
   // --- Progress bar ---
